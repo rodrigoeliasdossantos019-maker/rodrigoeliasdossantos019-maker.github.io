@@ -42,9 +42,9 @@ header.rolou .topbar{display:none}
 .logo img{height:58px;width:58px;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.10);border:2px solid #fff}
 .logo small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
 .logo strong{display:block;font-family:"Playfair Display",serif;font-size:1.35rem;color:var(--verde-esc)}
-.logo em{display:none;font-style:normal;font-size:.72rem;color:var(--dourado);margin-top:3px;font-weight:600}
+.logo em{display:none;white-space:nowrap;font-style:normal;font-size:.72rem;color:var(--dourado);margin-top:3px;font-weight:600}
 .menu{display:none}
-.menu a{position:relative;color:var(--cinza);font-size:.93rem;font-weight:500}
+.menu a{white-space:nowrap;position:relative;color:var(--cinza);font-size:.93rem;font-weight:500}
 .menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--dourado);transform:scaleX(0);transition:transform .25s}
 .menu a:not(.btn):hover{color:var(--verde-esc)}
 .menu a:not(.btn):hover::after{transform:scaleX(1)}
@@ -62,7 +62,7 @@ header.rolou .topbar{display:none}
 @media(min-width:420px){.logo em{display:block}}
 @media(min-width:1000px){
   .topbar{display:block}
-  .menu{display:flex;gap:28px;align-items:center}
+  .menu{display:flex;gap:22px;align-items:center}
   .hamb{display:none}
   .nav-cta span{display:inline}
 }
