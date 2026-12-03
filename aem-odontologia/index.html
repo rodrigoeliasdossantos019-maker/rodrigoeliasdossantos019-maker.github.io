@@ -248,6 +248,23 @@ html,body{overflow-x:hidden}
 .dra4-chips span{border:1px solid rgba(255,255,255,.22);color:#e3eef6;border-radius:999px;padding:7px 16px;font-size:.84rem}
 @media(max-width:900px){.dra4{padding:72px 0}.dra4-g{grid-template-columns:1fr;gap:44px}.dra4-foto{max-width:420px;width:100%;justify-self:center}}
 @media(max-width:520px){.dra4-form{grid-template-columns:1fr}}
+.h2{position:relative;min-height:600px;display:flex;align-items:center;overflow:hidden;background:#dfe9f0}
+.h2-bg{position:absolute;top:0;bottom:0;right:0;width:62%}
+.h2-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 35%}
+.h2-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ecf3f8 0%,rgba(236,243,248,.6) 22%,transparent 45%)}
+.h2{background:#ecf3f8}
+.h2-in{position:relative;width:100%}
+.h2-txt{max-width:540px;padding:90px 0}
+.h2-rot{color:var(--ceu);font-weight:600;font-size:.86rem}
+.h2 h1{font-family:Inter,sans-serif;font-weight:700;font-size:clamp(2.3rem,4.8vw,3.6rem);color:var(--azul-esc);margin:16px 0 18px;letter-spacing:-.01em}
+.h2 p{color:#33424d;font-size:1.08rem;margin-bottom:30px}
+.h2-sec{border:1.5px solid var(--azul);color:var(--azul);background:rgba(255,255,255,.6)}
+.h2-faixa{background:#0b1218;color:#9fb0bd;padding:26px 0}
+.h2-faixa .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.h2-faixa .wrap>div{display:flex;gap:12px;align-items:flex-start;padding:0 20px;border-left:1px solid #26323c;font-size:.85rem}
+.h2-faixa svg{color:#fff;margin-top:2px}
+.h2-faixa b{display:block;color:#fff;font-size:.95rem}
+@media(max-width:900px){.h2{min-height:auto;display:block}.h2{flex-direction:column}.h2-bg{position:relative;width:100%;height:300px}.h2-bg::after{background:linear-gradient(0deg,#ecf3f8 0%,transparent 40%)}.h2-txt{padding:10px 0 50px}.h2-faixa .wrap{grid-template-columns:1fr 1fr;gap:20px}}
 /* faixa */
 .faixa{background:var(--azul-esc);color:#cfe0ec;padding:26px 0}
 .faixa .wrap{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;text-align:center;font-size:.92rem}
@@ -365,35 +382,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="txt">
-      <div class="selo"><span class="g">G</span><span class="estrelas">★★★★★</span> 5,0 · quase 1.000 avaliações no Google</div>
-      <h1>Seu sorriso cuidado com <em>carinho</em> em Valinhos</h1>
-      <p class="lead">Com a Dra. Amanda Melani, cada paciente é atendido com pontualidade, mão leve e muita atenção, dos adultos às crianças, em um consultório moderno no Condomínio Vértice.</p>
+<section class="h2">
+  <div class="h2-bg"><img src="dra-amanda-foto.jpg" alt="Dra. Amanda Melani no consultório"></div>
+  <div class="wrap h2-in">
+    <div class="h2-txt">
+      <span class="h2-rot">— Dentista em Valinhos · Nota 5,0 no Google</span>
+      <h1>Diga adeus aos problemas com o seu sorriso</h1>
+      <p>Tratamentos odontológicos completos, de ortodontia e Invisalign a clareamento e atendimento infantil, com a Dra. Amanda Melani.</p>
       <div class="acoes">
-        <a class="btn btn-zap" href="https://wa.me/5519994663444?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg class="ic"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
-        <a class="btn btn-borda" href="#tratamentos">Ver tratamentos</a>
+        <a class="btn btn-zap" href="https://wa.me/5519994663444?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg class="ic"><use href="#zap"/></svg>Agendar consulta</a>
+        <a class="btn h2-sec" href="#tratamentos">Ver tratamentos</a>
       </div>
-      <div class="confia"><div class="avs"><span style="background:#3aa6d9">S</span><span style="background:#0e3b5c">G</span><span style="background:#5cc2ee">N</span><span style="background:#f5b301">+</span></div><span>Quase <b>1.000 pacientes</b> já avaliaram<br>a AeM com nota máxima</span></div>
-    </div>
-    <div class="vis" aria-hidden="true">
-      <div class="orb"></div>
-      <img class="foto-hero" src="dra-amanda-foto.jpg" alt="Dra. Amanda Melani">
-      <div class="flt f-nota" style="z-index:2"><span class="n">5,0</span><span><span class="estrelas">★★★★★</span><small>997 avaliações no Google</small></span></div>
-      <div class="flt f-tag f-t1"><i><svg><use href="#coracao"/></svg></i>Atendemos crianças</div>
-      <div class="flt f-tag f-t2"><i><svg><use href="#relogio"/></svg></i>Pontualidade</div>
-      <div class="flt f-dep"><span class="estrelas">★★★★★</span><p>“Excelente profissional, e tem uma mão extremamente leve. Com certeza irei voltar.”</p><span class="q">Neila e César · Google</span></div>
     </div>
   </div>
 </section>
-
-<div class="faixa"><div class="wrap">
-  <div><b>997</b>avaliações no Google</div>
-  <div><b>5,0 ★</b>nota média</div>
-  <div><b>Adultos e crianças</b>atendimento para toda a família</div>
-  <div><b>Valinhos</b>Jardim Paiquerê</div>
+<div class="h2-faixa"><div class="wrap">
+  <div><svg class="ic"><use href="#escudo"/></svg><span><b>Clínica de excelência</b>Nota 5,0 no Google</span></div>
+  <div><svg class="ic"><use href="#sorriso"/></svg><span><b>997 avaliações</b>Pacientes satisfeitos</span></div>
+  <div><svg class="ic"><use href="#coracao"/></svg><span><b>Especialista</b>Ortodontia e Harmonização</span></div>
+  <div><svg class="ic"><use href="#relogio"/></svg><span><b>Pontualidade</b>Respeito ao seu horário</span></div>
 </div></div>
+
 
 <section class="sobre" id="sobre">
   <div class="wrap">
