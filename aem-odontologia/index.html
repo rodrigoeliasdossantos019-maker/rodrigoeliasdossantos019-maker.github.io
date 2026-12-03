@@ -87,17 +87,27 @@ nav a:hover{color:var(--ceu)}
 @media(max-width:600px){.f-t2,.f-t1{display:none}.f-dep{bottom:-40px;max-width:240px}.vis{margin-bottom:40px}}
 @media(max-width:420px){.vis{height:420px}.foto-hero{width:220px;height:220px}.f-dep{max-width:230px}}
 .logo svg.lg{width:52px;height:44px}
-.dra{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-.dra-foto{position:relative;max-width:380px;justify-self:center}
-.dra-foto::before{content:"";position:absolute;inset:-14px 24px 24px -14px;border-radius:30px;background:linear-gradient(135deg,#8ccbef,#e49be6);opacity:.55}
-.dra-foto img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 24px 50px rgba(8,40,65,.18);display:block}
-.cro{position:absolute;right:-14px;bottom:22px;background:#fff;border-radius:14px;padding:10px 14px;font-size:.82rem;box-shadow:0 12px 30px rgba(8,40,65,.15)}
-.cro b{display:block;color:var(--azul-esc)}
-.form{list-style:none;display:grid;gap:14px;margin-top:24px}
-.form li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:14px 16px;background:#fff;border:1px solid #e8eef2;border-radius:16px}
-.form .ano{font-weight:700;color:var(--ceu);font-size:.85rem}
-.form b{display:block;color:var(--azul-esc)}
-.form span.l{color:var(--cinza);font-size:.9rem}
+.dra{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:start}
+.dra-col{position:sticky;top:110px}
+.dra-foto{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px rgba(8,40,65,.18);aspect-ratio:4/5;background:var(--azul)}
+.dra-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transform:scale(1.02)}
+.dra-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,40,65,.85))}
+.dra-nome{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;color:#fff}
+.dra-nome b{display:block;font-family:Fraunces,serif;font-size:1.5rem}
+.dra-nome span{opacity:.85;font-size:.9rem}
+.dra-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.dra-stats div{background:#fff;border-radius:16px;padding:14px 10px;text-align:center;font-size:.78rem;color:var(--cinza);border:1px solid #ece6dc}
+.dra-stats b{display:block;font-family:Fraunces,serif;font-size:1.45rem;color:var(--azul-esc)}
+.tl{position:relative;margin-top:30px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(#8ccbef,#e49be6)}
+.tl li{list-style:none;position:relative;padding:0 0 26px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-28px;top:5px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ceu)}
+.tl .ano{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--ceu)}
+.tl b{display:block;font-family:Fraunces,serif;font-size:1.15rem;color:var(--azul-esc);margin:2px 0}
+.tl span.l{color:var(--cinza);font-size:.92rem}
+.premio{display:flex;gap:14px;align-items:center;margin-top:28px;background:#fff;border:1px solid #ece6dc;border-radius:18px;padding:16px 18px;color:var(--cinza);font-size:.92rem}
+.premio i{font-style:normal;font-size:1.6rem}
 .selos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .selos span{background:var(--ceu-claro);color:var(--azul);border-radius:999px;padding:6px 14px;font-size:.84rem;font-weight:600}
 .redes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
@@ -105,7 +115,7 @@ nav a:hover{color:var(--ceu)}
 .btn-insta{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff}
 footer .soc{display:flex;gap:16px}
 footer .soc a{display:inline-flex;align-items:center;gap:6px;color:var(--azul)}
-@media(max-width:900px){.dra{grid-template-columns:1fr}.form li{grid-template-columns:1fr}}
+@media(max-width:900px){.dra{grid-template-columns:1fr;gap:36px}.dra-col{position:static;max-width:420px;margin:0 auto;width:100%}}
 /* faixa */
 .faixa{background:var(--azul-esc);color:#cfe0ec;padding:26px 0}
 .faixa .wrap{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;text-align:center;font-size:.92rem}
@@ -276,19 +286,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section id="dra" style="background:var(--areia)">
   <div class="wrap dra">
-    <div class="dra-foto rv"><img src="dra-amanda.jpg" alt="Dra. Amanda Melani, cirurgiã-dentista em Valinhos"><div class="cro"><b>Dra. Amanda Melani</b>CRO/SP 131.961</div></div>
+    <div class="dra-col rv">
+      <div class="dra-foto"><img src="dra-amanda.jpg" alt="Dra. Amanda Melani, cirurgiã-dentista em Valinhos"><div class="dra-nome"><b>Dra. Amanda Melani</b><span>Cirurgiã-dentista · CRO/SP 131.961</span></div></div>
+      <div class="dra-stats"><div><b>2019</b>consultório próprio</div><div><b>997</b>avaliações 5★</div><div><b>2</b>especializações</div></div>
+    </div>
     <div class="rv">
       <span class="rotulo">Quem cuida de você</span>
-      <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px">Dra. Amanda <em>Melani</em></h2>
-      <p style="color:var(--cinza)">Cirurgiã-dentista, ortodontista e especialista em Harmonização Orofacial, formada pela Faculdade São Leopoldo Mandic. Atende em consultório próprio em Valinhos desde 2019, com o cuidado e a mão leve que os pacientes tanto elogiam.</p>
+      <h2 style="font-size:clamp(1.9rem,3.8vw,2.8rem);margin-bottom:16px">Conheça a Dra. Amanda <em>Melani</em></h2>
+      <p style="color:var(--cinza);font-size:1.05rem">Ortodontista e especialista em Harmonização Orofacial, formada pela Faculdade São Leopoldo Mandic. Desde 2019 atende em consultório próprio em Valinhos, com a atenção e a mão leve que os pacientes tanto elogiam.</p>
       <div class="selos"><span>Ortodontista</span><span>Invisalign Doctor</span><span>Harmonização Orofacial</span><span>Ozonioterapia</span></div>
-      <ul class="form">
-        <li><span class="ano">2015–2018</span><span><b>Graduação em Odontologia</b><span class="l">Faculdade São Leopoldo Mandic</span></span></li>
-        <li><span class="ano">2018–2021</span><span><b>Especialização em Ortodontia</b><span class="l">Faculdade São Leopoldo Mandic</span></span></li>
-        <li><span class="ano">2019–2021</span><span><b>Especialização em Harmonização Orofacial</b><span class="l">Faculdade São Leopoldo Mandic</span></span></li>
-        <li><span class="ano">2024–2025</span><span><b>Extensão em Ozonioterapia</b><span class="l">FaCiencia · 120 horas</span></span></li>
+      <ul class="tl">
+        <li><span class="ano">2024 – 2025</span><b>Extensão em Ozonioterapia</b><span class="l">FaCiencia · 120 horas</span></li>
+        <li><span class="ano">2019 – 2021</span><b>Especialização em Harmonização Orofacial</b><span class="l">Faculdade São Leopoldo Mandic</span></li>
+        <li><span class="ano">2018 – 2021</span><b>Especialização em Ortodontia</b><span class="l">Faculdade São Leopoldo Mandic</span></li>
+        <li><span class="ano">2015 – 2018</span><b>Graduação em Odontologia</b><span class="l">Faculdade São Leopoldo Mandic</span></li>
       </ul>
-      <p style="color:var(--cinza);font-size:.9rem;margin-top:16px">🏆 Premiada em trabalhos científicos na São Leopoldo Mandic em 2015 e 2017.</p>
+      <div class="premio"><i>🏆</i><span>Premiada em trabalhos científicos na São Leopoldo Mandic em <b style="color:var(--azul-esc)">2015 e 2017</b>.</span></div>
     </div>
   </div>
 </section>
