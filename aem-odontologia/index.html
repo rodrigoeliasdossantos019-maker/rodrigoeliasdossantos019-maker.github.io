@@ -133,7 +133,7 @@ footer .soc a{display:inline-flex;align-items:center;gap:6px;color:var(--azul)}
 .ad-lista b{color:var(--azul-esc)}
 @media(max-width:900px){.ad-wrap{grid-template-columns:1fr;gap:32px}}
 .rodape .wrap{display:block}
-.rodape{background:#0b1218;color:#b8c3cc;padding:70px 0 90px;font-size:.95rem}
+.rodape{background:#0b1218;color:#b8c3cc;padding:64px 0 90px;font-size:.95rem}
 .rp-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px}
 .logo-claro{color:#fff}.logo-claro small{color:#9fb0bd}
 .rp-txt{margin:18px 0 22px;max-width:380px;line-height:1.65}
@@ -175,6 +175,19 @@ footer .soc a{display:inline-flex;align-items:center;gap:6px;color:var(--azul)}
 .cta2-selo{position:absolute;z-index:2;right:22px;bottom:22px;background:rgba(255,255,255,.95);border-radius:16px;padding:12px 16px;font-size:.84rem;color:var(--cinza);box-shadow:0 10px 26px rgba(0,0,0,.2)}
 .cta2-selo b{display:block;color:var(--azul-esc)}
 @media(max-width:900px){.cta2{grid-template-columns:1fr}.cta2-txt{padding:44px 28px}.cta2-foto{min-height:300px;order:-1}.cta2-foto::before{background:linear-gradient(0deg,var(--azul) 0%,rgba(14,59,92,0) 40%)}}
+.cta3{background:radial-gradient(ellipse at 50% 0%,#14466b 0%,#0b2236 55%,#0b1218 100%);text-align:center;padding:110px 0 120px;margin-top:40px}
+.cta3-rot{display:inline-flex;align-items:center;gap:18px;color:#8ccbef;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
+.cta3-rot::before,.cta3-rot::after{content:"";width:44px;height:1px;background:#8ccbef;opacity:.7}
+.cta3 h2{color:#f4f1ea;font-size:clamp(2.2rem,5vw,4rem);font-weight:500;max-width:820px;margin:26px auto 22px;line-height:1.1}
+.cta3 h2 em{font-style:italic;color:#f4f1ea;font-weight:400}
+.cta3 p{color:#c3d2dd;max-width:640px;margin:0 auto 40px;font-size:1.1rem}
+.cta3-bt{display:flex;justify-content:center;align-items:center;gap:36px;flex-wrap:wrap}
+.cta3-zap{display:inline-flex;align-items:center;gap:12px;background:#f4f1ea;color:var(--azul-esc);padding:20px 36px;border-radius:999px;font-weight:600;font-size:1.05rem;transition:transform .2s,box-shadow .2s}
+.cta3-zap:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.cta3-lig{color:#fff;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem}
+.cta3-lig span{display:inline-block;margin-left:10px;transition:transform .2s}
+.cta3-lig:hover span{transform:translateX(5px)}
+.rodape{border-top:1px solid #1a2630}
 /* faixa */
 .faixa{background:var(--azul-esc);color:#cfe0ec;padding:26px 0}
 .faixa .wrap{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;text-align:center;font-size:.92rem}
@@ -467,23 +480,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap"><div class="cta2 rv">
-    <div class="cta2-txt">
-      <span class="rotulo" style="color:#8ccbef">Agende sua avaliação</span>
-      <h2>Seu novo sorriso começa com <em>uma conversa</em></h2>
-      <p>Chame no WhatsApp e encontre o melhor horário. A Dra. Amanda e a equipe respondem rapidinho.</p>
-      <div class="cta2-bt">
-        <a class="btn btn-zap" href="https://wa.me/5519994663444?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg class="ic"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
-        <a class="btn cta2-insta" href="https://www.instagram.com/dra.amandamelani/" target="_blank" rel="noopener"><svg class="ic"><use href="#insta"/></svg>@dra.amandamelani</a>
-      </div>
-      <div class="cta2-info">
-        <span><b>5,0 ★</b> 997 avaliações</span>
-        <span><svg class="ic"><use href="#pin"/></svg>Condomínio Vértice · Valinhos</span>
-      </div>
+<section class="cta3">
+  <div class="wrap rv">
+    <span class="cta3-rot">Agende seu atendimento</span>
+    <h2>Seu sorriso em boas mãos, <em>com quem cuida de verdade.</em></h2>
+    <p>Fale com a Dra. Amanda e combine o melhor dia e horário para a sua avaliação, no consultório no Condomínio Vértice, em Valinhos.</p>
+    <div class="cta3-bt">
+      <a class="cta3-zap" href="https://wa.me/5519994663444?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener"><svg class="ic"><use href="#zap"/></svg>Agendar pelo WhatsApp</a>
+      <a class="cta3-lig" href="tel:+5519994663444">Ligar (19) 99466-3444 <span>→</span></a>
     </div>
-    <div class="cta2-foto"><img src="dra-amanda-consultorio.jpg" alt="Dra. Amanda Melani no consultório"><div class="cta2-selo"><b>Dra. Amanda Melani</b>CRO/SP 131.961</div></div>
-  </div></div>
+  </div>
 </section>
 
 <footer class="rodape">
