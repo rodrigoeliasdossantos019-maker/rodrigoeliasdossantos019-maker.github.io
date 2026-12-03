@@ -188,6 +188,24 @@ footer .soc a{display:inline-flex;align-items:center;gap:6px;color:var(--azul)}
 .cta3-lig span{display:inline-block;margin-left:10px;transition:transform .2s}
 .cta3-lig:hover span{transform:translateX(5px)}
 .rodape{border-top:1px solid #1a2630}
+html,body{overflow-x:hidden}
+.kids2{background:linear-gradient(180deg,#fff 0%,var(--ceu-claro) 100%)}
+.kids2-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.kids2 h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:16px}
+.kids2-lead{color:var(--cinza);margin-bottom:24px}
+.kids2-dep{background:#fff;border-left:4px solid var(--ceu);border-radius:0 16px 16px 0;padding:18px 22px;margin-bottom:28px;color:#33424d;font-family:Fraunces,serif;font-size:1.08rem;line-height:1.5;box-shadow:0 10px 26px rgba(8,40,65,.06)}
+.kids2-dep .estrelas{display:block;font-family:Inter,sans-serif;font-size:.9rem;margin-bottom:6px}
+.kids2-dep cite{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:.84rem;color:var(--cinza);margin-top:10px}
+.kids2-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.k-card{background:#fff;border-radius:22px;padding:26px 22px;box-shadow:0 14px 34px rgba(8,40,65,.08);border:1px solid #e3eef5;transition:transform .25s}
+.k-card:nth-child(2),.k-card:nth-child(4){transform:translateY(28px)}
+.k-card:hover{transform:translateY(-4px)}
+.k-ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#8ccbef,#e49be6)}
+.k-ic svg{width:24px;height:24px}
+.k-card b{display:block;font-family:Fraunces,serif;font-size:1.12rem;color:var(--azul-esc);margin-bottom:6px}
+.k-card p{color:var(--cinza);font-size:.9rem}
+@media(max-width:900px){.kids2-g{grid-template-columns:1fr}.k-card:nth-child(n){transform:none}}
+@media(max-width:520px){.kids2-cards{grid-template-columns:1fr}}
 /* faixa */
 .faixa{background:var(--azul-esc);color:#cfe0ec;padding:26px 0}
 .faixa .wrap{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;text-align:center;font-size:.92rem}
@@ -420,16 +438,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="kids rv">
-      <div>
-        <span class="rotulo" style="color:#fff;opacity:.85">Para toda a família</span>
-        <h2>Crianças que saem sorrindo do dentista</h2>
-        <p>Muitos pais trazem os filhos para a AeM. Uma mãe contou que a dentista atendeu ela e as crianças “com muito carinho, sempre transmitindo segurança e tranquilidade”.</p>
-        <a class="btn" href="https://wa.me/5519994663444?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener"><svg class="ic"><use href="#zap"/></svg>Agendar para meu filho</a>
-      </div>
-      <div class="grande">👧🦷<small>atendimento infantil</small></div>
+<section class="kids2">
+  <div class="wrap kids2-g">
+    <div class="rv">
+      <span class="rotulo">Odontopediatria</span>
+      <h2>Cuidado para os pequenos, <em>tranquilidade para os pais</em></h2>
+      <p class="kids2-lead">Muitas famílias confiam o sorriso dos filhos à Dra. Amanda. O atendimento é feito com calma, paciência e explicações em linguagem que a criança entende, para que a ida ao dentista seja uma experiência positiva.</p>
+      <blockquote class="kids2-dep"><span class="estrelas">★★★★★</span>“Atendeu a mim e às crianças com muito carinho, sempre transmitindo segurança e tranquilidade.”<cite>Sara S. · avaliação no Google</cite></blockquote>
+      <a class="btn btn-zap" href="https://wa.me/5519994663444?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20para%20meu%20filho." target="_blank" rel="noopener"><svg class="ic"><use href="#zap"/></svg>Agendar para meu filho</a>
+    </div>
+    <div class="kids2-cards">
+      <div class="k-card rv"><span class="k-ic"><svg><use href="#coracao"/></svg></span><b>Primeira consulta acolhedora</b><p>A criança conhece o consultório e a dentista sem pressa e sem medo.</p></div>
+      <div class="k-card rv"><span class="k-ic"><svg><use href="#escudo"/></svg></span><b>Prevenção de cáries</b><p>Limpeza, aplicação de flúor e acompanhamento do crescimento dos dentes.</p></div>
+      <div class="k-card rv"><span class="k-ic"><svg><use href="#sorriso"/></svg></span><b>Ortodontia na infância</b><p>Avaliação da mordida e do desenvolvimento, com uma ortodontista especialista.</p></div>
+      <div class="k-card rv"><span class="k-ic"><svg><use href="#brilho"/></svg></span><b>Orientação aos pais</b><p>Dicas de higiene e alimentação para manter o sorriso saudável em casa.</p></div>
     </div>
   </div>
 </section>
