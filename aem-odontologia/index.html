@@ -265,6 +265,11 @@ html,body{overflow-x:hidden}
 .h2-faixa svg{color:#fff;margin-top:2px}
 .h2-faixa b{display:block;color:#fff;font-size:.95rem}
 @media(max-width:900px){.h2{min-height:auto;display:block}.h2{flex-direction:column}.h2-bg{position:relative;width:100%;height:300px}.h2-bg::after{background:linear-gradient(0deg,#ecf3f8 0%,transparent 40%)}.h2-txt{padding:10px 0 50px}.h2-faixa .wrap{grid-template-columns:1fr 1fr;gap:20px}}
+.dra4-lista{list-style:none;display:grid;gap:12px}
+.dra4-lista li{position:relative;padding-left:18px;color:var(--cinza);font-size:.95rem}
+.dra4-lista li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--ceu)}
+.dra4-chips{margin-top:26px}
+.dra4-lista b{color:var(--azul-esc);font-weight:600}
 /* faixa */
 .faixa{background:var(--azul-esc);color:#cfe0ec;padding:26px 0}
 .faixa .wrap{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;text-align:center;font-size:.92rem}
@@ -434,12 +439,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2>Dra. Amanda <em>Melani</em></h2>
       <p class="dra4-cargo">Cirurgiã-Dentista · Ortodontista · Harmonização Orofacial</p>
       <p class="dra4-bio">Formada e especializada pela Faculdade São Leopoldo Mandic, referência em Odontologia no país. Desde 2019 conduz seu consultório próprio em Valinhos, unindo técnica, atualização constante e um atendimento atencioso, reconhecido por quase mil pacientes.</p>
-      <div class="dra4-form">
-        <div><span>2015 – 2018</span><b>Graduação em Odontologia</b><small>São Leopoldo Mandic</small></div>
-        <div><span>2018 – 2021</span><b>Especialização em Ortodontia</b><small>São Leopoldo Mandic</small></div>
-        <div><span>2019 – 2021</span><b>Especialização em Harmonização Orofacial</b><small>São Leopoldo Mandic</small></div>
-        <div><span>2024 – 2025</span><b>Extensão em Ozonioterapia</b><small>FaCiencia · 120 horas</small></div>
-      </div>
+      <ul class="dra4-lista">
+        <li><b>Graduação em Odontologia</b> · São Leopoldo Mandic</li>
+        <li><b>Especialização em Ortodontia</b> · São Leopoldo Mandic</li>
+        <li><b>Especialização em Harmonização Orofacial</b> · São Leopoldo Mandic</li>
+        <li><b>Extensão em Ozonioterapia</b> · FaCiencia</li>
+      </ul>
       <div class="dra4-chips"><span>Invisalign Doctor</span><span>Clínica geral</span><span>Ortodontia</span><span>Harmonização Orofacial</span><span>Premiada em pesquisa científica</span></div>
     </div>
   </div>
