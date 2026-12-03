@@ -206,6 +206,26 @@ html,body{overflow-x:hidden}
 .k-card p{color:var(--cinza);font-size:.9rem}
 @media(max-width:900px){.kids2-g{grid-template-columns:1fr}.k-card:nth-child(n){transform:none}}
 @media(max-width:520px){.kids2-cards{grid-template-columns:1fr}}
+.dra3{background:#fff;border-top:1px solid #edf1f4;border-bottom:1px solid #edf1f4}
+.dra3-top{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.dra3-txt h2{font-size:clamp(2.2rem,4.4vw,3.2rem);font-weight:500;margin-bottom:8px}
+.dra3-cargo{font-size:.86rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ceu);font-weight:600;margin-bottom:24px}
+.dra3-bio{color:#46545e;font-size:1.06rem;line-height:1.8;border-left:2px solid #e3e9ee;padding-left:22px}
+.dra3-foto{position:relative;margin:0}
+.dra3-foto::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #c9d6df;border-radius:6px}
+.dra3-foto img{position:relative;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:70% 35%;border-radius:6px;display:block;filter:saturate(.92)}
+.dra3-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;margin-top:80px;padding-top:56px;border-top:1px solid #e6ecf0}
+.dra3 h3{font-family:Inter,sans-serif;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-esc);font-weight:700;margin-bottom:20px}
+.dra3-lista div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid #edf1f4}
+.dra3-lista div:first-child{border-top:1px solid #edf1f4}
+.dra3-lista dt{color:var(--cinza);font-size:.9rem;font-variant-numeric:tabular-nums}
+.dra3-lista dd{color:var(--cinza);font-size:.92rem}
+.dra3-lista dd b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:1.12rem;color:var(--azul-esc);margin-bottom:2px}
+.dra3-areas{list-style:none;display:grid;gap:0}
+.dra3-areas li{padding:12px 0;border-bottom:1px solid #edf1f4;color:#33424d;display:flex;align-items:center;gap:12px}
+.dra3-areas li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ceu)}
+.dra3-dist{color:var(--cinza);font-size:.95rem;line-height:1.7}
+@media(max-width:900px){.dra3-top,.dra3-grid{grid-template-columns:1fr;gap:44px}.dra3-foto{margin-right:18px}.dra3-lista div{grid-template-columns:1fr;gap:4px}}
 /* faixa */
 .faixa{background:var(--azul-esc);color:#cfe0ec;padding:26px 0}
 .faixa .wrap{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;text-align:center;font-size:.92rem}
@@ -375,24 +395,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="dra" style="background:var(--areia)">
-  <div class="wrap dra">
-    <div class="dra-col rv">
-      <div class="dra-foto"><img src="dra-amanda-consultorio.jpg" alt="Dra. Amanda Melani, cirurgiã-dentista em Valinhos"><div class="dra-nome"><b>Dra. Amanda Melani</b><span>Cirurgiã-dentista · CRO/SP 131.961</span></div></div>
-      <div class="dra-stats"><div><b>2019</b>consultório próprio</div><div><b>997</b>avaliações 5★</div><div><b>2</b>especializações</div></div>
+<section id="dra" class="dra3">
+  <div class="wrap">
+    <div class="dra3-top">
+      <div class="dra3-txt rv">
+        <span class="rotulo">Responsável técnica</span>
+        <h2>Dra. Amanda Melani</h2>
+        <p class="dra3-cargo">Cirurgiã-Dentista · CRO/SP 131.961</p>
+        <p class="dra3-bio">Graduada e especializada pela Faculdade São Leopoldo Mandic, uma das instituições de referência em Odontologia no país. É especialista em Ortodontia e em Harmonização Orofacial, certificada Invisalign Doctor, e conduz desde 2019 o seu consultório próprio em Valinhos, onde atua em clínica geral e em suas especialidades.</p>
+      </div>
+      <figure class="dra3-foto rv"><img src="dra-amanda-consultorio.jpg" alt="Dra. Amanda Melani em seu consultório"></figure>
     </div>
-    <div class="rv">
-      <span class="rotulo">Quem cuida de você</span>
-      <h2 style="font-size:clamp(1.9rem,3.8vw,2.8rem);margin-bottom:16px">Conheça a Dra. Amanda <em>Melani</em></h2>
-      <p style="color:var(--cinza);font-size:1.05rem">Ortodontista e especialista em Harmonização Orofacial, formada pela Faculdade São Leopoldo Mandic. Desde 2019 atende em consultório próprio em Valinhos, com a atenção e a mão leve que os pacientes tanto elogiam.</p>
-      <div class="selos"><span>Ortodontista</span><span>Invisalign Doctor</span><span>Harmonização Orofacial</span><span>Ozonioterapia</span></div>
-      <ul class="tl">
-        <li><span class="ano">2024 – 2025</span><b>Extensão em Ozonioterapia</b><span class="l">FaCiencia · 120 horas</span></li>
-        <li><span class="ano">2019 – 2021</span><b>Especialização em Harmonização Orofacial</b><span class="l">Faculdade São Leopoldo Mandic</span></li>
-        <li><span class="ano">2018 – 2021</span><b>Especialização em Ortodontia</b><span class="l">Faculdade São Leopoldo Mandic</span></li>
-        <li><span class="ano">2015 – 2018</span><b>Graduação em Odontologia</b><span class="l">Faculdade São Leopoldo Mandic</span></li>
-      </ul>
-      <div class="premio"><i>🏆</i><span>Premiada em trabalhos científicos na São Leopoldo Mandic em <b style="color:var(--azul-esc)">2015 e 2017</b>.</span></div>
+    <div class="dra3-grid rv">
+      <div>
+        <h3>Formação acadêmica</h3>
+        <dl class="dra3-lista">
+          <div><dt>2018 – 2021</dt><dd><b>Especialização em Ortodontia</b>Faculdade São Leopoldo Mandic</dd></div>
+          <div><dt>2019 – 2021</dt><dd><b>Especialização em Harmonização Orofacial</b>Faculdade São Leopoldo Mandic</dd></div>
+          <div><dt>2015 – 2018</dt><dd><b>Graduação em Odontologia</b>Faculdade São Leopoldo Mandic</dd></div>
+          <div><dt>2024 – 2025</dt><dd><b>Extensão universitária em Ozonioterapia</b>FaCiencia · 120 horas</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Áreas de atuação</h3>
+        <ul class="dra3-areas">
+          <li>Clínica geral</li><li>Ortodontia</li><li>Alinhadores Invisalign</li><li>Harmonização Orofacial</li><li>Ozonioterapia</li>
+        </ul>
+        <h3 style="margin-top:34px">Distinções</h3>
+        <p class="dra3-dist">Trabalhos científicos premiados nos Seminários de Iniciação Científica da São Leopoldo Mandic (2015 e 2017), com apresentações em congressos da Sociedade Brasileira de Pesquisa Odontológica.</p>
+      </div>
     </div>
   </div>
 </section>
