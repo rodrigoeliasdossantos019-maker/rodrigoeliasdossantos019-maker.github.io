@@ -68,7 +68,7 @@ nav a:hover{color:var(--ceu)}
 .orb::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 45%)}
 .orb::after{content:"";position:absolute;width:120%;height:120%;left:-10%;top:-10%;background:repeating-radial-gradient(circle at 50% 55%,transparent 0 46px,rgba(255,255,255,.06) 47px 48px)}
 @keyframes morph{50%{border-radius:56% 44% 46% 54%/52% 58% 42% 48%}}
-.foto-hero{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover;border:8px solid #fff;box-shadow:0 24px 50px rgba(8,40,65,.3)}
+.foto-hero{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;object-fit:cover;object-position:82% 35%;border:8px solid #fff;box-shadow:0 24px 50px rgba(8,40,65,.3)}
 .grande-dente{position:absolute;left:50%;top:50%;width:210px;height:210px;transform:translate(-50%,-52%);color:#fff;filter:drop-shadow(0 18px 30px rgba(8,40,65,.35))}
 .flt{position:absolute;background:#fff;border-radius:18px;box-shadow:0 16px 40px rgba(8,40,65,.16);padding:14px 16px;font-size:.86rem;animation:boia 6s ease-in-out infinite}
 .flt b{color:var(--azul-esc)}
@@ -90,7 +90,7 @@ nav a:hover{color:var(--ceu)}
 .dra{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:start}
 .dra-col{position:sticky;top:110px}
 .dra-foto{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 30px 60px rgba(8,40,65,.18);aspect-ratio:4/5;background:var(--azul)}
-.dra-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transform:scale(1.02)}
+.dra-foto img{width:100%;height:100%;object-fit:cover;object-position:78% 30%;display:block}
 .dra-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,40,65,.85))}
 .dra-nome{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;color:#fff}
 .dra-nome b{display:block;font-family:Fraunces,serif;font-size:1.5rem}
@@ -116,6 +116,42 @@ nav a:hover{color:var(--ceu)}
 footer .soc{display:flex;gap:16px}
 footer .soc a{display:inline-flex;align-items:center;gap:6px;color:var(--azul)}
 @media(max-width:900px){.dra{grid-template-columns:1fr;gap:36px}.dra-col{position:static;max-width:420px;margin:0 auto;width:100%}}
+.ad-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.comp{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:494/260;box-shadow:0 26px 56px rgba(8,40,65,.18);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.comp .img-dep{clip-path:inset(0 0 0 var(--x,50%))}
+.comp .linha{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.comp .pega{position:absolute;top:50%;left:var(--x,50%);width:48px;height:48px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);color:var(--azul);font-weight:700}
+.comp .tag{position:absolute;top:16px;background:rgba(8,40,65,.75);color:#fff;border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:600;letter-spacing:.08em}
+.comp .t1{left:16px}.comp .t2{right:16px}
+.comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ad-lista{list-style:none;display:grid;gap:12px;margin:22px 0 28px}
+.ad-lista li{display:flex;gap:12px;color:var(--cinza)}
+.ad-lista b{color:var(--azul-esc)}
+@media(max-width:900px){.ad-wrap{grid-template-columns:1fr;gap:32px}}
+.rodape .wrap{display:block}
+.rodape{background:#0b1218;color:#b8c3cc;padding:70px 0 90px;font-size:.95rem}
+.rp-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px}
+.logo-claro{color:#fff}.logo-claro small{color:#9fb0bd}
+.rp-txt{margin:18px 0 22px;max-width:380px;line-height:1.65}
+.rp-ic{display:flex;gap:12px}
+.rp-ic a{width:50px;height:50px;border-radius:50%;border:1px solid #2b3742;display:grid;place-items:center;color:#fff;transition:.2s}
+.rp-ic a:hover{background:#fff;color:#0b1218}
+.rp-ic svg{width:20px;height:20px}
+.rodape h4{font-family:Inter,sans-serif;color:#fff;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:24px}
+.rp-links{list-style:none;display:grid;gap:16px}
+.rp-links a:hover,.rp-cont a:hover{color:#fff}
+.rp-cont{list-style:none;display:grid;gap:18px}
+.rp-cont li{display:flex;gap:12px;align-items:flex-start}
+.rp-cont svg{width:19px;height:19px;flex:none;margin-top:2px;color:#fff}
+.rp-id{border-top:1px solid #1f2a33;margin-top:50px;padding-top:34px}
+.rp-id h5{font-family:Inter,sans-serif;color:#fff;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.rp-id h5 small{letter-spacing:0;text-transform:none;font-weight:400;color:#9fb0bd}
+.rp-id p{margin-bottom:8px}.rp-id b{color:#fff;font-weight:500}
+.rp-aviso{max-width:760px;margin-top:16px;line-height:1.65}
+.rp-fim{border-top:1px solid #1f2a33;margin-top:30px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem}
+.rp-fim b{color:#fff}
+@media(max-width:900px){.rp-grid{grid-template-columns:1fr}}
 /* faixa */
 .faixa{background:var(--azul-esc);color:#cfe0ec;padding:26px 0}
 .faixa .wrap{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;text-align:center;font-size:.92rem}
@@ -224,6 +260,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><a href="#sobre">A clínica</a></li>
       <li><a href="#dra">A Dra.</a></li>
       <li><a href="#tratamentos">Tratamentos</a></li>
+      <li><a href="#resultados">Resultados</a></li>
       <li><a href="#avaliacoes">Avaliações</a></li>
       <li><a href="#local">Como chegar</a></li>
       <li><a href="#duvidas">Dúvidas</a></li>
@@ -246,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="vis" aria-hidden="true">
       <div class="orb"></div>
-      <img class="foto-hero" src="dra-amanda.jpg" alt="Dra. Amanda Melani">
+      <img class="foto-hero" src="dra-amanda-consultorio.jpg" alt="Dra. Amanda Melani">
       <div class="flt f-nota" style="z-index:2"><span class="n">5,0</span><span><span class="estrelas">★★★★★</span><small>997 avaliações no Google</small></span></div>
       <div class="flt f-tag f-t1"><i><svg><use href="#coracao"/></svg></i>Atendemos crianças</div>
       <div class="flt f-tag f-t2"><i><svg><use href="#relogio"/></svg></i>Pontualidade</div>
@@ -287,7 +324,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="dra" style="background:var(--areia)">
   <div class="wrap dra">
     <div class="dra-col rv">
-      <div class="dra-foto"><img src="dra-amanda.jpg" alt="Dra. Amanda Melani, cirurgiã-dentista em Valinhos"><div class="dra-nome"><b>Dra. Amanda Melani</b><span>Cirurgiã-dentista · CRO/SP 131.961</span></div></div>
+      <div class="dra-foto"><img src="dra-amanda-consultorio.jpg" alt="Dra. Amanda Melani, cirurgiã-dentista em Valinhos"><div class="dra-nome"><b>Dra. Amanda Melani</b><span>Cirurgiã-dentista · CRO/SP 131.961</span></div></div>
       <div class="dra-stats"><div><b>2019</b>consultório próprio</div><div><b>997</b>avaliações 5★</div><div><b>2</b>especializações</div></div>
     </div>
     <div class="rv">
@@ -317,6 +354,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="card rv"><div class="ico"><svg><use href="#sorriso"/></svg></div><h3>Ortodontia e Invisalign</h3><p>Aparelhos e alinhadores invisíveis Invisalign, com uma ortodontista especialista.</p></div>
       <div class="card rv"><div class="ico"><svg><use href="#brilho"/></svg></div><h3>Harmonização orofacial</h3><p>Procedimentos de harmonização com especialista, para realçar a beleza natural do rosto.</p></div>
       <div class="card rv"><div class="ico"><svg><use href="#coracao"/></svg></div><h3>Odontopediatria</h3><p>Atendimento para crianças com paciência e carinho, para que cresçam sem medo do dentista.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="wrap ad-wrap">
+    <div class="rv">
+      <div class="comp" id="comp">
+        <img src="antes-clareamento.jpg" alt="Antes do clareamento dental">
+        <img class="img-dep" src="depois-clareamento.jpg" alt="Depois do clareamento dental">
+        <span class="tag t1">ANTES</span><span class="tag t2">DEPOIS</span>
+        <span class="linha"></span><span class="pega">⇆</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois">
+      </div>
+      <p style="text-align:center;color:var(--cinza);font-size:.85rem;margin-top:12px">Arraste para comparar · Caso real da Dra. Amanda Melani</p>
+    </div>
+    <div class="rv">
+      <span class="rotulo">Antes e depois</span>
+      <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px">Resultados que falam <em>por si</em></h2>
+      <p style="color:var(--cinza)">Clareamento dental realizado no consultório: dentes visivelmente mais brancos, com segurança e acompanhamento de perto da Dra. Amanda.</p>
+      <ul class="ad-lista">
+        <li>✨ <span><b>Resultado natural</b>, que combina com o seu sorriso</span></li>
+        <li>🦷 <span><b>Avaliação antes</b> para indicar a técnica ideal para você</span></li>
+        <li>💙 <span><b>Acompanhamento</b> em cada etapa do tratamento</span></li>
+      </ul>
+      <a class="btn btn-zap" href="https://wa.me/5519994663444?text=Ol%C3%A1!%20Vi%20o%20antes%20e%20depois%20no%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20clareamento." target="_blank" rel="noopener"><svg class="ic"><use href="#zap"/></svg>Quero esse resultado</a>
     </div>
   </div>
 </section>
@@ -392,11 +455,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div></div>
 </section>
 
-<footer><div class="wrap">
-  <span>© 2026 Amanda Melani Odontologia · Valinhos – SP · CRO/SP 131.961</span>
-  <span class="soc"><a href="https://www.instagram.com/dra.amandamelani/" target="_blank" rel="noopener"><svg class="ic"><use href="#insta"/></svg>Instagram</a><a href="https://wa.me/5519994663444" target="_blank" rel="noopener"><svg class="ic"><use href="#zap"/></svg>WhatsApp</a></span>
-  <span>Site desenvolvido por <b>Adeza</b></span>
-</div></footer>
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rp-grid">
+      <div>
+        <a href="#" class="logo logo-claro"><svg class="lg" viewBox="0 0 48 40" aria-hidden="true"><rect x="2" y="4" width="26" height="32" rx="2" fill="#8ccbef"/><rect x="18" y="8" width="26" height="28" rx="2" fill="#e49be6" opacity=".85"/><path fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" d="M17 11c-3 0-4.6 2.2-4.6 5 0 2.3 1 3.7 1.6 5.6.7 2.5 1 7.4 2.9 7.4 1.7 0 1.7-4.6 3.2-5.9.6-.5 1.4-.5 2 0 1.5 1.3 1.5 5.9 3.2 5.9 1.9 0 2.2-4.9 2.9-7.4.6-1.9 1.6-3.3 1.6-5.6 0-2.8-1.6-5-4.6-5-2 0-2.8 1.2-4.1 1.2S19 11 17 11z"/></svg><span>Amanda Melani<small>ODONTOLOGIA · VALINHOS</small></span></a>
+        <p class="rp-txt">Odontologia com atendimento atencioso, pontual e de mão leve, para adultos e crianças, no Condomínio Vértice, em Valinhos.</p>
+        <div class="rp-ic">
+          <a href="https://wa.me/5519994663444" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#zap"/></svg></a>
+          <a href="tel:+5519994663444" aria-label="Ligar"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+          <a href="https://www.instagram.com/dra.amandamelani/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#insta"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Conheça</h4>
+        <ul class="rp-links"><li><a href="#sobre">A clínica</a></li><li><a href="#dra">A Dra. Amanda</a></li><li><a href="#tratamentos">Tratamentos</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#local">Como chegar</a></li></ul>
+      </div>
+      <div>
+        <h4>Fale com a clínica</h4>
+        <ul class="rp-cont">
+          <li><svg><use href="#zap"/></svg><a href="https://wa.me/5519994663444" target="_blank" rel="noopener">(19) 99466-3444</a></li>
+          <li><svg><use href="#insta"/></svg><a href="https://www.instagram.com/dra.amandamelani/" target="_blank" rel="noopener">@dra.amandamelani</a></li>
+          <li><svg><use href="#pin"/></svg><span>Condomínio Vértice, Ed. Paineira, Sala 03<br>R. Luiz Spiandorelli Neto, 60 · Valinhos – SP</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rp-id">
+      <h5>Identificação profissional <small>(Resolução CFO nº 196/2019)</small></h5>
+      <p><b>Responsável técnica: Dra. Amanda Melani · Cirurgiã-dentista · CRO/SP nº 131.961</b></p>
+      <p><b>Especialista em Ortodontia e em Harmonização Orofacial</b></p>
+      <p class="rp-aviso">O conteúdo deste site tem caráter informativo e não substitui a avaliação odontológica. A indicação de qualquer tratamento depende de avaliação individual, e os resultados variam de pessoa para pessoa.</p>
+    </div>
+    <div class="rp-fim"><span>Copyright © 2026 · Amanda Melani Odontologia · Todos os direitos reservados</span><span>Site desenvolvido por <b>Adeza</b></span></div>
+  </div>
+</footer>
 
 <a class="flutua" href="https://wa.me/5519994663444?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg><use href="#zap"/></svg></a>
 
@@ -405,6 +497,7 @@ const h=document.getElementById('topo');
 addEventListener('scroll',()=>h.classList.toggle('rolou',scrollY>10),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3*0.08)+'s';io.observe(el)});
+const cp=document.getElementById('comp');if(cp){const r=cp.querySelector('input');r.addEventListener('input',()=>cp.style.setProperty('--x',r.value+'%'))}
 </script>
 </body>
 </html>
