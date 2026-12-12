@@ -914,7 +914,7 @@ function filtrados(){
   }).sort(function(a,b){
     if(ord==='nome')return String(a.nome).localeCompare(b.nome,'pt-BR');
     if(ord==='contato')return String(b.ultimoContato||'').localeCompare(a.ultimoContato||'');
-    return pontos(b)-pontos(a)||String(a.nome).localeCompare(b.nome,'pt-BR');
+    return pontos(b)-pontos(a)||(+!!(b.waStatus)-+!!(a.waStatus))||String((a.extra||{}).abertura||'9').localeCompare(String((b.extra||{}).abertura||'9'))||String(a.nome).localeCompare(b.nome,'pt-BR');
   });
 }
 function linha(l){
