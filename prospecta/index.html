@@ -65,7 +65,7 @@ textarea{min-height:84px;resize:vertical}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:16px 18px;border-bottom:1px solid var(--line)}
 .filtros label{flex:1 1 150px;max-width:240px}.filtros .acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .rolagem{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:1380px;font-size:.88rem}
+table{border-collapse:collapse;width:100%;min-width:1000px;font-size:.88rem}
 th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);padding:10px;background:var(--surface-2);position:sticky;top:0;white-space:nowrap}
 td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 tbody tr:hover{background:rgba(45,212,167,.05)}
@@ -264,7 +264,7 @@ body{background:
       </div>
     </div>
     <div class="rolagem"><table>
-      <thead><tr><th>Estabelecimento</th><th>Categoria</th><th>Cidade</th><th>Endereço</th><th>Telefone</th><th>WhatsApp</th><th>Link para conversar</th><th>E-mail</th><th>Instagram</th><th>Site</th><th>Status do site</th><th>Status do contato</th></tr></thead>
+      <thead><tr><th>Estabelecimento</th><th>Local</th><th>Telefone</th><th>Conversar</th><th>Instagram</th><th>Status do contato</th></tr></thead>
       <tbody id="corpo"></tbody>
     </table></div>
     <div class="vazio" id="vazio" hidden></div>
@@ -935,9 +935,11 @@ function linha(l){
   if(!ac)ac='<span class="nada">Sem número para contato</span>';
   var site=l.site?'<a href="'+esc(l.site)+'" target="_blank" rel="noopener">'+esc(l.site.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+'</a>'+(l.siteStatus==='fora'?'<span class="sub">fora do ar</span>':''):'<span class="nada">—</span>';
   var sst=seloSite(l)+(l.siteStatus!=='tem'?'<button type="button" class="btn peq" style="margin-top:6px" data-ato="temsite" data-id="'+esc(l.id)+'">Achei site: descartar</button>':'');
-  var red='';if(l.instagram)red+='<a href="https://www.instagram.com/'+esc(l.instagram)+'/" target="_blank" rel="noopener">@'+esc(l.instagram)+'</a>';if(l.facebook)red+='<span class="sub"><a href="'+esc(l.facebook)+'" target="_blank" rel="noopener">Facebook</a></span>';if(!red)red='<span class="nada">—</span>';
+  var red='';if(l.instagram)red+='<a href="https://www.instagram.com/'+esc(l.instagram)+'/" target="_blank" rel="noopener">@'+esc(l.instagram)+'</a>';if(l.facebook)red+='<span class="sub"><a href="'+esc(l.facebook)+'" target="_blank" rel="noopener">Facebook</a></span>';var qi=encodeURIComponent('site:instagram.com "'+String(l.nome).replace(/"/g,'')+'" '+(l.cidade||''));
+  if(!l.instagram)red='<span class="nada">Não encontrado</span>'+red+'<span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><a class="btn peq" target="_blank" rel="noopener" href="https://www.google.com/search?q='+qi+'">Procurar</a><button type="button" class="btn peq" data-ato="abrir" data-id="'+esc(l.id)+'" title="Colar o @ do Instagram">Adicionar @</button></span>';
+  if(l.email)red+='<span class="sub" style="margin-top:8px">'+celEmail(l)+'</span>';
   var sel='<select data-ato="status" data-id="'+esc(l.id)+'">'+STATUS.map(function(s){return'<option'+(s===l.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select>';
-  return'<tr><td class="nome pri-'+nv+'"><button type="button" data-ato="abrir" data-id="'+esc(l.id)+'">'+esc(l.nome)+'</button><span class="sub">'+rot+(l.obs?' · tem observações':'')+'</span><span class="sitesel">'+seloSite(l,true)+'</span></td><td>'+esc(l.categoria||'—')+'</td><td>'+esc(l.cidade||'—')+'</td><td>'+(l.endereco?esc(l.endereco):'<span class="nada">Não informado</span>')+'</td><td class="tel">'+tel+'</td><td>'+wa+'</td><td><div class="cel-acoes">'+ac+'</div></td><td>'+celEmail(l)+'</td><td>'+red+'</td><td>'+site+'</td><td>'+sst+'</td><td>'+sel+'<span class="sub">'+(l.ultimoContato?'Último contato: '+esc(dataBr(l.ultimoContato)):'Sem contato registrado')+'</span></td></tr>';
+  return'<tr><td class="nome pri-'+nv+'"><button type="button" data-ato="abrir" data-id="'+esc(l.id)+'">'+esc(l.nome)+'</button><span class="sub">'+esc(l.categoria||'')+' · '+rot+(l.obs?' · tem observações':'')+'</span><span class="sitesel">'+seloSite(l)+'</span>'+(l.site?'<span class="sub">'+site+'</span>':'')+(l.siteStatus!=='tem'?'<button type="button" class="btn peq" style="margin-top:6px" data-ato="temsite" data-id="'+esc(l.id)+'">Achei site: descartar</button>':'')+'</td><td><b>'+esc(l.cidade||'—')+'</b><span class="sub">'+(l.endereco?esc(l.endereco):'Endereço não informado')+'</span></td><td class="tel">'+tel+'<span style="display:block;margin-top:6px">'+wa+'</span></td><td><div class="cel-acoes">'+ac+'</div></td><td>'+red+'</td><td>'+sel+'<span class="sub">'+(l.ultimoContato?'Último contato: '+esc(dataBr(l.ultimoContato)):'Sem contato registrado')+'</span></td></tr>';
 }
 function celEmail(l){
   if(!l.email)return'<div class="cel-mail"><span class="nada">—</span><button class="btn peq" type="button" data-ato="addmail" data-id="'+esc(l.id)+'">Adicionar e-mail</button></div>';
