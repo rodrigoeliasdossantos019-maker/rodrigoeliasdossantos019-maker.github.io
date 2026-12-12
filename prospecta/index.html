@@ -172,7 +172,7 @@ body{background:
 .okcard{padding:26px}
 .okcard h3{font-size:1.4rem;font-weight:700;display:flex;align-items:center;gap:12px}
 .okcard h3 .qt{font-size:.85rem;padding:3px 11px;border-radius:999px;background:var(--good-bg);color:var(--good)}
-.okcard>p{color:var(--ink-2);margin:6px 0 18px;font-size:.9rem}
+.okcab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.okbts{display:flex;gap:8px}.okbts [hidden]{display:none}#bHist[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.okcard>p{color:var(--ink-2);margin:6px 0 18px;font-size:.9rem}
 .oklista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .okit{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(5,12,11,.55)}
 .okit .ck{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3ee0b5,#1fa7c9);color:#04201a;display:grid;place-items:center;font-weight:800;flex:none}
@@ -232,7 +232,7 @@ body{background:
   </section>
 
   <section class="card okcard" id="contatados">
-    <h3>Contatados ✓ <span class="qt" id="okQt">0</span></h3>
+    <div class="okcab"><h3 id="okTit">Contatados ✓ <span class="qt" id="okQt">0</span></h3><div class="okbts"><button type="button" class="btn peq" id="bHist">Histórico <b id="histQt">0</b></button><button type="button" class="btn peq" id="bLimpaOk">Limpar lista</button></div></div>
     <p>Estabelecimentos para os quais você já mandou mensagem. Entram aqui automaticamente quando você clica em “Conversar no WhatsApp” ou “Enviar e-mail”.</p>
     <div class="oklista" id="okLista"></div>
   </section>
@@ -731,7 +731,7 @@ function pontos(l){var p=0;if(l.siteStatus!=='tem')p+=50;if(l.siteStatus==='soci
 function nivel(l){var p=pontos(l);return p>=70?'alta':p>=50?'media':'baixa'}
 function jaCont(l){return!!l.ultimoContato||CONTATADO.indexOf(l.status)>=0}
 
-var LOTE=100,limite=LOTE,verTodas=false;var leads=new Map(),cfg={eu:'Rodrigo',empresa:'',roteiro:null,meuWa:'(19) 99293-2822'},filtroSt='';
+var verHist=false;var LOTE=100,limite=LOTE,verTodas=false;var leads=new Map(),cfg={eu:'Rodrigo',empresa:'',roteiro:null,meuWa:'(19) 99293-2822'},filtroSt='';
 var ts=0;function salvar(){clearTimeout(ts);ts=setTimeout(function(){ts=0;salvarJa()},300)}window.addEventListener('pagehide',function(){if(ts){clearTimeout(ts);ts=0;salvarJa()}});function salvarJa(){try{localStorage.setItem(CHAVE,JSON.stringify({cfg:cfg,leads:Array.from(leads.values())}))}catch(e){toast('Não consegui salvar neste navegador.')}}
 function carregar(){try{var o=JSON.parse(localStorage.getItem(CHAVE)||'null');if(o){if(o.cfg)cfg=Object.assign(cfg,o.cfg);(o.leads||[]).forEach(function(l){if(l.telExibicao&&!l.telEx)l.telEx=l.telExibicao;if(l.categoria==='company')l.categoria='Empresa';if(l.categoria==='tax advisor')l.categoria='Consultoria tributária';leads.set(l.id,l)})}}catch(e){}}
 function gravar(l){leads.set(l.id,l);salvar()}
@@ -958,9 +958,10 @@ function desenhar(){cidadesFiltro();
   ['et1','et2','et3'].forEach(function(id,i){$(id).className='etapa'+(i+1===etapa?' on':i+1<etapa?' ok':'')});
   var pc=etapa===3?100:etapa===2?66:33;$('pgPct').textContent=pc+'%';$('pgBarra').style.width=pc+'%';
 
-  var ok=t.filter(jaCont).sort(function(x,y){return String(y.ultimoContato||'').localeCompare(x.ultimoContato||'')});
-  $('okQt').textContent=ok.length;$('okQt2').textContent=ok.length;
-  $('okLista').innerHTML=ok.length?ok.map(function(l){return'<div class="okit"><span class="ck">✓</span><div><b>'+esc(l.nome)+'</b><span class="fone">'+esc(l.telEx||'Telefone não encontrado')+'</span><small>'+(l.ultimoContato?'Contato em '+esc(dataBr(l.ultimoContato)):'Sem data registrada')+'</small></div><span style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="st">'+esc(l.status)+'</span><button type="button" class="btn peq" data-rot="'+esc(l.id)+'">Roteiro</button></span></div>'}).join(''):'<p class="okvazio">Ninguém ainda. Clique em “Conversar no WhatsApp” em um lead da tabela e ele aparece aqui.</p>';
+  var okT=t.filter(jaCont),okAt=okT.filter(function(l){return!l.arquivado}),okHi=okT.filter(function(l){return l.arquivado});$('histQt').textContent=okHi.length;$('bHist').setAttribute('aria-pressed',verHist);$('bHist').firstChild.textContent=verHist?'Voltar ':'Histórico ';$('bLimpaOk').hidden=verHist||!okAt.length;
+  var ok=(verHist?okHi:okAt).sort(function(x,y){return String(y.ultimoContato||'').localeCompare(x.ultimoContato||'')});
+  $('okQt').textContent=okAt.length;$('okQt2').textContent=okAt.length;$('okTit').firstChild.textContent=verHist?'Histórico de contatados ':'Contatados ✓ ';
+  $('okLista').innerHTML=ok.length?ok.map(function(l){return'<div class="okit"><span class="ck">✓</span><div><b>'+esc(l.nome)+'</b><span class="fone">'+esc(l.telEx||'Telefone não encontrado')+'</span><small>'+(l.ultimoContato?'Contato em '+esc(dataBr(l.ultimoContato)):'Sem data registrada')+'</small></div><span style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="st">'+esc(l.status)+'</span><button type="button" class="btn peq" data-rot="'+esc(l.id)+'">Roteiro</button></span></div>'}).join(''):verHist?'<p class="okvazio">O histórico está vazio.</p>':okHi.length?'<p class="okvazio">Lista limpa. Os '+okHi.length+' contatados anteriores estão no Histórico.</p>':'<p class="okvazio">Ninguém ainda. Clique em “Conversar no WhatsApp” em um lead da tabela e ele aparece aqui.</p>';
 
   var a=filtrados(),vis=a.slice(0,limite);$('corpo').innerHTML=vis.map(linha).join('');
   var mb=$('maisBox');if(!mb){mb=document.createElement('div');mb.id='maisBox';mb.className='mais';$('vazio').before(mb)}
@@ -1041,6 +1042,8 @@ function atuAn(){if(!anLead)return;$('anAbrir').href='https://web.whatsapp.com/s
 $('anMsg').addEventListener('input',atuAn);
 $('anFechar').onclick=function(){$('dlgAn').close()};
 $('anAbrir').addEventListener('click',function(){var l=anLead;if(!l)return;$('dlgAn').close();var antes=Object.assign({},l),c=Object.assign({},l,{ultimoContato:hoje()});if(c.status==='Novo lead'||c.status==='Ainda não contatado')c.status='Mensagem enviada';gravar(c);desenhar();toast(l.nome+' saiu da lista e foi para “Contatados ✓”.','Desfazer (não enviei)',function(){gravar(antes);desenhar()})});
+$('bHist').onclick=function(){verHist=!verHist;desenhar()};
+$('bLimpaOk').onclick=function(){var lst=[];leads.forEach(function(l){if(jaCont(l)&&!l.arquivado)lst.push(l)});if(!lst.length)return;lst.forEach(function(l){gravar(Object.assign({},l,{arquivado:true}))});desenhar();toast(lst.length+' contatados foram para o Histórico.','Desfazer',function(){lst.forEach(function(l){gravar(l)});desenhar()})};
 $('rotFechar').onclick=function(){$('dlgRot').close()};
 setTimeout(function(){if(!cfg.empresa)toast('Coloque o nome da sua empresa nas mensagens.','Configurar',function(){$('bMsg').click()})},1200);
 
