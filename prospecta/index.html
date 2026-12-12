@@ -396,7 +396,7 @@ var DDDS=' 11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 
 // número brasileiro real: DDD existente, celular 9xxxx-xxxx ou fixo [2-5]xxx-xxxx, sem sequências falsas
 function telOk(l){var d=String(l&&l.telefone||'');if(!/^55\d{10,11}$/.test(d))return false;var dd=d.slice(2,4),n=d.slice(4);if(DDDS.indexOf(' '+dd+' ')<0)return false;if(/^9?(\d)\1{6,}/.test(n)||/^(\d)\1+$/.test(n)||/^9?(0123456|1234567|9876543)/.test(n))return false;return(n.length===9&&n[0]==='9')||(n.length===8&&/^[2-5]/.test(n))}
 // válido para WhatsApp: celular válido ou WhatsApp confirmado, e não marcado como "sem WhatsApp"
-function waOk(l){return!l.semWa&&telOk(l)&&!telDeContador(l)&&(!!l.waStatus||l.telTipo==='celular')}
+function waOk(l){if(l.semWa||!telOk(l)||telDeContador(l))return false;if(l.waStatus)return true;if(l.telTipo!=='celular')return false;var a=avaliaTel(l);return!(a&&a.n==='baixa')}
 function separar(v){return String(v||'').split(/[;,|]|\s\/\s|\s+ou\s+/i).map(function(s){return s.trim()}).filter(Boolean)}
 function insta(v){if(!v)return'';v=String(v).trim();var m=v.match(/instagram\.com\/([A-Za-z0-9._]+)/i);if(m)return m[1];v=v.replace(/^@/,'');return/^[A-Za-z0-9._]{1,30}$/.test(v)?v:''}
 function face(v){if(!v)return'';v=String(v).trim();if(/facebook\.com|fb\.com|fb\.me/i.test(v))return urlSegura(v);return/^[A-Za-z0-9.\-]{2,80}$/.test(v)?'https://www.facebook.com/'+v:''}
@@ -569,9 +569,9 @@ function avaliaTel(l){
     if(emailContador(l)){m.push('o cadastro tem e-mail de escritório de contabilidade');n='baixa'}
     var ab=l.extra&&l.extra.abertura,anos=ab?(Date.now()-Date.parse(ab))/31557600000:0;
     if(l.telTipo==='fixo'){m.push('fixo do cadastro da Receita'+(ab?' ('+String(ab).slice(0,4)+')':'')+': muitos já foram desligados');n='baixa'}
-    else if(anos>=6){m.push('cadastro de '+String(ab).slice(0,4)+': o número pode ter mudado');}
+    else if(anos>=5){m.push('cadastro de '+String(ab).slice(0,4)+': número antigo, muitas vezes já mudou');n='baixa'}
     if(!m.length)m.push('celular do cadastro da empresa na Receita Federal'+(ab?' ('+String(ab).slice(0,4)+')':''))}
-  else if(!rf&&n!=='alta'){if(l.nono)m.push('número antigo de 8 dígitos, o 9 foi acrescentado');if(l.telTipo==='fixo'&&!velho){m.push('fixo publicado no mapa: pode não ter WhatsApp');}if(!m.length)m.push('número publicado no OpenStreetMap'+(od?' (atualizado em '+dataBr(od)+')':''))}
+  else if(!rf&&n!=='alta'){if(l.nono){m.push('número antigo de 8 dígitos, o 9 foi acrescentado');n='baixa'}if(l.telTipo==='fixo'&&!velho){m.push('fixo publicado no mapa: pode não ter WhatsApp');}if(!m.length)m.push('número publicado no OpenStreetMap'+(od?' (atualizado em '+dataBr(od)+')':''))}
   return{n:n,m:m.join(' · ')}}
 // telefone que é do contador: não serve para falar com a empresa
 function telDeContador(l){return/Receita/.test(l.fonte||'')&&telOk(l)&&(function(u){return u.emp>=3&&u.end>=2})(usoTel(l.telefone))}
@@ -1119,7 +1119,10 @@ if(NO_CLAUDE){$('bBuscar').textContent='⬇ Baixar o Prospecta para buscar';$('e
 document.addEventListener('submit',function(ev){if(ev.target.id!=='formBusca')return;ev.preventDefault();ev.stopPropagation();baixarArquivo()},true);}
 if(NO_CLAUDE){var bb=document.createElement('button');bb.type='button';bb.className='btn pri';bb.id='bBaixar';bb.textContent='Baixar para usar a busca';bb.onclick=baixarArquivo;document.querySelector('.topo .dir').prepend(bb)}
 $('eStatus').innerHTML=STATUS.map(function(s){return'<option>'+s+'</option>'}).join('');
-carregar();if(Array.isArray(cfg.cats)&&cfg.cats.length){selCats=cfg.cats.filter(function(i){return CATS[i]}).slice(0,4);if(!selCats.length)selCats=[0];desenharCats()}desenhar();
+function autoSites(){var ids=[];leads.forEach(function(l){if(!jaCont(l)&&!l.descartado&&precisaConferir(l))ids.push(l.id)});if(!ids.length){var e=$('estSite');return}
+  conferirSites(ids.slice(0,250),function(f,n){var e=$('estado');if(e&&!S_busy())e.textContent='Conferindo sites automaticamente: '+f+' de '+n+' (faltam '+(ids.length-f)+' no total)…'}).then(function(){setTimeout(autoSites,1500)})}
+function S_busy(){var e=$('estado');return e&&/Buscando|Procurando/i.test(e.textContent)}
+carregar();setTimeout(autoSites,4000);if(Array.isArray(cfg.cats)&&cfg.cats.length){selCats=cfg.cats.filter(function(i){return CATS[i]}).slice(0,4);if(!selCats.length)selCats=[0];desenharCats()}desenhar();
 })();
 </script>
 </body>
