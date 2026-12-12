@@ -172,7 +172,7 @@ body{background:
 .okcard{padding:26px}
 .okcard h3{font-size:1.4rem;font-weight:700;display:flex;align-items:center;gap:12px}
 .okcard h3 .qt{font-size:.85rem;padding:3px 11px;border-radius:999px;background:var(--good-bg);color:var(--good)}
-.okcab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.okbts{display:flex;gap:8px}.okbts [hidden]{display:none}#bHist[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.okcard>p{color:var(--ink-2);margin:6px 0 18px;font-size:.9rem}
+.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:14px}.pager .atual{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.pager .pgx{color:var(--ink-2);font-size:.85rem;padding:0 6px}.pager button[disabled]{opacity:.4;cursor:default}.okcab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.okbts{display:flex;gap:8px}.okbts [hidden]{display:none}#bHist[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}.okcard>p{color:var(--ink-2);margin:6px 0 18px;font-size:.9rem}
 .oklista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .okit{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(5,12,11,.55)}
 .okit .ck{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3ee0b5,#1fa7c9);color:#04201a;display:grid;place-items:center;font-weight:800;flex:none}
@@ -732,7 +732,7 @@ function pontos(l){var p=0,ex=l.extra||{},ab=ex.abertura,an=ab?(Date.now()-Date.
 function nivel(l){var p=pontos(l);return p>=90?'alta':p>=65?'media':'baixa'}
 function jaCont(l){return!!l.ultimoContato||CONTATADO.indexOf(l.status)>=0}
 
-var verHist=false;var LOTE=100,limite=LOTE,verTodas=false;var leads=new Map(),cfg={eu:'Rodrigo',empresa:'',roteiro:null,meuWa:'(19) 99293-2822'},filtroSt='';
+var verHist=false,pag=1,POR=20;var LOTE=100,limite=LOTE,pag=1,verTodas=false;var leads=new Map(),cfg={eu:'Rodrigo',empresa:'',roteiro:null,meuWa:'(19) 99293-2822'},filtroSt='';
 var ts=0;function salvar(){clearTimeout(ts);ts=setTimeout(function(){ts=0;salvarJa()},300)}window.addEventListener('pagehide',function(){if(ts){clearTimeout(ts);ts=0;salvarJa()}});function salvarJa(){try{localStorage.setItem(CHAVE,JSON.stringify({cfg:cfg,leads:Array.from(leads.values())}))}catch(e){toast('Não consegui salvar neste navegador.')}}
 function carregar(){try{var o=JSON.parse(localStorage.getItem(CHAVE)||'null');if(o){if(o.cfg)cfg=Object.assign(cfg,o.cfg);(o.leads||[]).forEach(function(l){if(l.telExibicao&&!l.telEx)l.telEx=l.telExibicao;if(l.categoria==='company')l.categoria='Empresa';if(l.categoria==='tax advisor')l.categoria='Consultoria tributária';leads.set(l.id,l)})}}catch(e){}}
 function gravar(l){leads.set(l.id,l);salvar()}
@@ -767,7 +767,7 @@ $('fImp').addEventListener('submit',function(ev){
   });
   if(!ids.length){toast('Nenhuma linha válida para importar.');return}
   var cs=Object.keys(cids),jc=ids.filter(function(id){return jaCont(leads.get(id))}).length;
-  cfg.ultima={rotulo:'Importados · '+(cs.length===1?(leads.get(ids[0]).cidade||''):'várias cidades'),ids:ids};verTodas=false;limite=LOTE;filtroSt='';
+  cfg.ultima={rotulo:'Importados · '+(cs.length===1?(leads.get(ids[0]).cidade||''):'várias cidades'),ids:ids};verTodas=false;limite=LOTE,pag=1;filtroSt='';
   $('fTexto').value='';$('fSite').value='';$('fTel').value='valido';salvar();cidadesFiltro(cs.length===1?cs[0]:'');desenhar();$('dlgImp').close();
   $('estado').textContent=ids.length+' estabelecimentos importados ('+nov+' novos, '+at+' já estavam'+(jc?', '+jc+' já contatados foram para “Contatados ✓”':'')+(sem?', '+sem+' sem telefone válido ignorados':'')+').'+(function(){var f=ids.filter(function(id){var x=leads.get(id);return x&&!waOk(x)&&!jaCont(x)&&!x.descartado}).length;return f?' '+f+' com telefone fixo ou inválido ficaram escondidos (Contato → “Qualquer telefone válido” ou “Todos” para ver).':''})();
   var tb=$('corpo').closest('section');if(tb)setTimeout(function(){tb.scrollIntoView({behavior:'smooth',block:'start'})},150);
@@ -838,7 +838,7 @@ $('formBusca').addEventListener('submit',function(ev){
     else{leads.set(l.id,l);S.ids.push(l.id);if(l.telefone)S.porTel[l.telefone]=l.id;if(kn)S.porNome[kn]=l.id}
   }
   function aplica(){
-    if(!S.mostrou){S.mostrou=true;cfg.ultima={rotulo:rot+' · '+S.nome,ids:S.ids};verTodas=false;limite=LOTE;$('fTexto').value='';$('fSite').value='';$('fTel').value=soTel?'valido':'';cidadesFiltro(semAc(S.nome));filtroSt='';b.disabled=false;b.textContent='Buscar estabelecimentos';S.rolar=true}
+    if(!S.mostrou){S.mostrou=true;cfg.ultima={rotulo:rot+' · '+S.nome,ids:S.ids};verTodas=false;limite=LOTE,pag=1;$('fTexto').value='';$('fSite').value='';$('fTel').value=soTel?'valido':'';cidadesFiltro(semAc(S.nome));filtroSt='';b.disabled=false;b.textContent='Buscar estabelecimentos';S.rolar=true}
     else if(cfg.ultima){cfg.ultima.ids=S.ids;if(S.viz)cfg.ultima.rotulo=rot+' · '+S.nome+' e região'}
     salvar();desenhar();if(S.rolar&&filtrados().length){S.rolar=false;var tb=$('corpo').closest('section');if(tb)setTimeout(function(){tb.scrollIntoView({behavior:'smooth',block:'start'})},150)}}
   function osmTxt(){return S.rfOk===null?' Buscando também na Receita Federal'+(S.prog?' ('+S.prog+')':'')+'…':S.osmOk===null?' Procurando também no OpenStreetMap… '+S.seg+'s':''}
@@ -964,10 +964,12 @@ function desenhar(){cidadesFiltro();
   $('okQt').textContent=okAt.length;$('okQt2').textContent=okAt.length;$('okTit').firstChild.textContent=verHist?'Histórico de contatados ':'Contatados ✓ ';
   $('okLista').innerHTML=ok.length?ok.map(function(l){return'<div class="okit"><span class="ck">✓</span><div><b>'+esc(l.nome)+'</b><span class="fone">'+esc(l.telEx||'Telefone não encontrado')+'</span><small>'+(l.ultimoContato?'Contato em '+esc(dataBr(l.ultimoContato)):'Sem data registrada')+'</small></div><span style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span class="st">'+esc(l.status)+'</span><button type="button" class="btn peq" data-rot="'+esc(l.id)+'">Roteiro</button></span></div>'}).join(''):verHist?'<p class="okvazio">O histórico está vazio.</p>':okHi.length?'<p class="okvazio">Lista limpa. Os '+okHi.length+' contatados anteriores estão no Histórico.</p>':'<p class="okvazio">Ninguém ainda. Clique em “Conversar no WhatsApp” em um lead da tabela e ele aparece aqui.</p>';
 
-  var a=filtrados(),vis=a.slice(0,limite);$('corpo').innerHTML=vis.map(linha).join('');
-  var mb=$('maisBox');if(!mb){mb=document.createElement('div');mb.id='maisBox';mb.className='mais';$('vazio').before(mb)}
-  mb.innerHTML=a.length>limite?'<button type="button" class="btn" id="bMais">Mostrar mais '+Math.min(LOTE,a.length-limite)+' de '+(a.length-limite)+' restantes</button>':'';
-  if(a.length>limite)$('bMais').onclick=function(){limite+=LOTE;desenhar()};
+  var a=filtrados(),np=Math.max(1,Math.ceil(a.length/POR));if(pag>np)pag=np;var vis=a.slice((pag-1)*POR,pag*POR);$('corpo').innerHTML=vis.map(linha).join('');
+  var mb=$('maisBox');if(!mb){mb=document.createElement('div');mb.id='maisBox';mb.className='mais pager';$('vazio').before(mb)}
+  if(np>1){var bt=function(n,t,d,at){return'<button type="button" class="btn peq'+(at?' atual':'')+'" data-pg="'+n+'"'+(d?' disabled':'')+'>'+t+'</button>'},h=bt(pag-1,'‹ Anterior',pag===1),ini=Math.max(1,pag-3),fim=Math.min(np,ini+6);ini=Math.max(1,fim-6);
+    if(ini>1)h+=bt(1,'1')+(ini>2?'<span class="pgx">…</span>':'');for(var k=ini;k<=fim;k++)h+=bt(k,k,false,k===pag);if(fim<np)h+=(fim<np-1?'<span class="pgx">…</span>':'')+bt(np,np);
+    h+=bt(pag+1,'Próxima ›',pag===np)+'<span class="pgx">Página '+pag+' de '+np+' · '+a.length+' leads</span>';mb.innerHTML=h;
+    mb.onclick=function(e){var b=e.target.closest('[data-pg]');if(!b||b.disabled)return;pag=+b.dataset.pg;desenhar();var tb=$('corpo').closest('section');if(tb)tb.scrollIntoView({behavior:'smooth',block:'start'})}}else mb.innerHTML='';
   var v=$('vazio');v.hidden=!!a.length;v.textContent=t.length?'Nenhum lead combina com os filtros.':'Sua tabela está vazia. Escolha a cidade e a categoria lá em cima e clique em Buscar.';
 }
 
@@ -986,9 +988,9 @@ $('corpo').addEventListener('click',function(ev){
   else if(a.dataset.ato==='wa'){var antes=Object.assign({},l),c=Object.assign({},l,{ultimoContato:hoje()});if(c.status==='Novo lead'||c.status==='Ainda não contatado')c.status='Mensagem enviada';gravar(c);desenhar();toast(l.nome+' saiu da lista e foi para “Contatados ✓”.','Desfazer (não enviei)',function(){gravar(antes);desenhar()})}
 });
 $('corpo').addEventListener('change',function(ev){var s=ev.target.closest('select[data-ato=status]');if(!s)return;var l=leads.get(s.dataset.id);gravar(Object.assign({},l,{status:s.value}));desenhar()});
-$('funil').addEventListener('click',function(ev){var v=ev.target.closest('button[data-vt]');if(v){verTodas=v.dataset.vt==='1';limite=LOTE;desenhar();return}var b=ev.target.closest('button[data-st]');if(!b)return;filtroSt=b.dataset.st;limite=LOTE;desenhar()});
-var td=0;['fSite','fTel','fOrdem','fCidade','fNivel'].forEach(function(i){$(i).addEventListener('input',function(){limite=LOTE;desenhar()})});
-$('fTexto').addEventListener('input',function(){clearTimeout(td);td=setTimeout(function(){limite=LOTE;desenhar()},200)});
+$('funil').addEventListener('click',function(ev){var v=ev.target.closest('button[data-vt]');if(v){verTodas=v.dataset.vt==='1';limite=LOTE,pag=1;desenhar();return}var b=ev.target.closest('button[data-st]');if(!b)return;filtroSt=b.dataset.st;limite=LOTE,pag=1;desenhar()});
+var td=0;['fSite','fTel','fOrdem','fCidade','fNivel'].forEach(function(i){$(i).addEventListener('input',function(){limite=LOTE,pag=1;desenhar()})});
+$('fTexto').addEventListener('input',function(){clearTimeout(td);td=setTimeout(function(){limite=LOTE,pag=1;desenhar()},200)});
 
 var ed=null,conf=false;
 function ficha(l){
