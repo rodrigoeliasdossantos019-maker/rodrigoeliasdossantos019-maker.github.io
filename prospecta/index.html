@@ -250,6 +250,7 @@ body{background:
     <div class="filtros">
       <label>Procurar<input type="search" id="fTexto" placeholder="Nome, bairro, telefone…"></label>
       <label>Status do site<select id="fSite"><option value="">Todos</option><option value="semsite">Sem site próprio</option><option value="sem">Sem site identificado</option><option value="social">Só redes sociais</option><option value="fora">Site fora do ar</option><option value="naoconf">Site ainda não conferido</option><option value="tem">Tem site</option></select></label>
+      <label>Prioridade<select id="fNivel"><option value="alta" selected>Só os mais promissores</option><option value="media">Promissores e médios</option><option value="">Todos</option></select></label>
       <label>Contato<select id="fTel"><option value="valido" selected>Celular / WhatsApp válido</option><option value="tel">Qualquer telefone válido (inclui fixo)</option><option value="wa">WhatsApp confirmado</option><option value="email">Com e-mail</option><option value="sem">Sem telefone válido ou sem WhatsApp</option><option value="">Todos</option></select></label>
       <label>Cidade<select id="fCidade"><option value="">Todas</option></select></label>
       <label>Ordenar<select id="fOrdem"><option value="pri">Prioridade</option><option value="nome">Nome</option><option value="contato">Último contato</option></select></label>
@@ -506,7 +507,7 @@ function rfNovos(cat,cid,uf,soCel){var a=[rfNovo(cat,cid,uf,soCel)],t=CNAE_TXT[c
 // Pega até "quantos" CNPJs, dos abertos mais recentemente para os mais antigos.
 // A pesquisa pública devolve no máximo 20 por consulta, então o período de abertura é dividido ao meio até caber.
 function rfColeta(e,quantos,prog){var out=[],n=0;
-  function passo(){if(out.length>=quantos||!e.jan.length||n>=45)return Promise.resolve(out);n++;var w=e.jan.shift();
+  function passo(){if(out.length>=quantos||!e.jan.length||n>=90)return Promise.resolve(out);n++;var w=e.jan.shift();
     return rfJanela(e.f,w).then(function(j){var tot=j&&j.total||0;if(e.total==null)e.total=tot;
       if(tot>20&&w.i<w.f){var a=Date.parse(w.i),b=Date.parse(w.f),m=diaIso(a+Math.floor((b-a)/864e5/2)*864e5);e.jan.unshift({i:w.i,f:m});e.jan.unshift({i:diaIso(Date.parse(m)+864e5),f:w.f})}
       else(j&&j.cnpjs||[]).forEach(function(c){if(c&&c.cnpj&&!e.vistos[c.cnpj]){e.vistos[c.cnpj]=1;out.push(c.cnpj)}});
@@ -727,8 +728,8 @@ function analise(l){
   return{faz:faz,gancho:g,pontos:o};
 }
 function linkWa(l){var n=numWa(l);if(!n)return'';var m=preencher(roteiro()[0],l);return'https://web.whatsapp.com/send?phone='+n+(m?'&text='+encodeURIComponent(m):'')}
-function pontos(l){var p=0;if(l.siteStatus!=='tem')p+=50;if(l.siteStatus==='social')p+=10;if(l.siteStatus==='fora')p+=15;if(l.sitePossivel&&l.siteStatus!=='tem')p-=10;if(telOk(l)&&!l.semWa&&!telDeContador(l)){p+=20;if(l.waStatus)p+=20;else if(l.telTipo==='celular')p+=15;var c=avaliaTel(l);if(c&&c.n==='alta')p+=10;else if(c&&c.n==='baixa')p-=15}return p}
-function nivel(l){var p=pontos(l);return p>=70?'alta':p>=50?'media':'baixa'}
+function pontos(l){var p=0,ex=l.extra||{},ab=ex.abertura,an=ab?(Date.now()-Date.parse(ab))/31557600000:null;if(ex.mei)p-=25;if(an!=null){if(an<1)p-=20;else if(an>=2&&an<5)p+=10;else if(an>=5)p+=5}if(/\b(sala|sl|conj|cj|andar|loja|lj|edif|ed\.|centro m[eé]dico|cl[ií]nica|shopping|galeria|office)\b/i.test(semAc(l.endereco||'')))p+=10;if(l.siteStatus!=='tem')p+=50;if(l.siteStatus==='social')p+=10;if(l.siteStatus==='fora')p+=15;if(l.sitePossivel&&l.siteStatus!=='tem')p-=10;if(telOk(l)&&!l.semWa&&!telDeContador(l)){p+=20;if(l.waStatus)p+=20;else if(l.telTipo==='celular')p+=15;var c=avaliaTel(l);if(c&&c.n==='alta')p+=10;else if(c&&c.n==='baixa')p-=15}return p}
+function nivel(l){var p=pontos(l);return p>=90?'alta':p>=65?'media':'baixa'}
 function jaCont(l){return!!l.ultimoContato||CONTATADO.indexOf(l.status)>=0}
 
 var verHist=false;var LOTE=100,limite=LOTE,verTodas=false;var leads=new Map(),cfg={eu:'Rodrigo',empresa:'',roteiro:null,meuWa:'(19) 99293-2822'},filtroSt='';
@@ -863,7 +864,7 @@ $('formBusca').addEventListener('submit',function(ev){
     if(!ac.length)return;
     var box=document.createElement('div');box.className='est-acoes';box.innerHTML=ac.join('');est.appendChild(box);
     box.addEventListener('click',function(e){var bt=e.target.closest('[data-ac]');if(!bt||!vivo())return;var k=bt.dataset.ac,tb=$('corpo').closest('section');
-      if(k==='mais'){bt.disabled=true;bt.textContent='Buscando na Receita Federal…';rodaRf(60).then(function(){toast('Mais estabelecimentos da Receita Federal na lista.');iniciaSites()},function(){toast('A Receita Federal não respondeu agora. Tente de novo em alguns minutos.');bt.disabled=false;bt.textContent='Buscar mais 60 na Receita Federal'})}
+      if(k==='mais'){bt.disabled=true;bt.textContent='Buscando na Receita Federal…';rodaRf(150).then(function(){toast('Mais estabelecimentos da Receita Federal na lista.');iniciaSites()},function(){toast('A Receita Federal não respondeu agora. Tente de novo em alguns minutos.');bt.disabled=false;bt.textContent='Buscar mais 60 na Receita Federal'})}
       else if(k==='fixo'){$('fTel').value='tel';desenhar();bt.disabled=true;bt.textContent='Telefones fixos na lista ✓';if(tb)tb.scrollIntoView({behavior:'smooth',block:'start'})}
       else if(k==='filtros'){$('soSemSite').checked=false;$('soComTel').checked=false;$('fTel').value='';$('formBusca').requestSubmit()}
       else if(k==='vizinhas'){var antes=S.ids.length;S.viz=true;S.j.foraEls.forEach(function(el){poe(leadOsm(el,(el.tags&&el.tags['addr:city'])||S.nome+' (região)',ddd),'osm')});
@@ -878,7 +879,7 @@ $('formBusca').addEventListener('submit',function(ev){
     S.rfOk=true;S.rfTot=rfEst.reduce(function(s,e){return s+(e.total||0)},0);S.rfPed+=ls.pedidos||0;ls.forEach(function(l){poe(l,'rf')});if(S.ach)aplica();mostra()})}
   var tk=setInterval(function(){if(!vivo()){clearInterval(tk);return}S.seg++;if(S.osmOk!==null&&S.rfOk!==null)return;var sp=$('estOsm');if(S.mostrou){if(sp)sp.textContent=osmTxt()}else mostra()},1000);
   mostra();
-  var rfP=rodaRf(80).catch(function(){S.rfOk=false});
+  var rfP=rodaRf(200).catch(function(){S.rfOk=false});
   var chaveRes='res3:'+semAc(cid)+':'+uf+':'+cats.slice().sort().join('-'),cache=null;try{cache=JSON.parse(sessionStorage.getItem(chaveRes)||localStorage.getItem(chaveRes)||'null')}catch(e){}
   var osmP=((cache&&Date.now()-cache.t<6*3600e3)?Promise.resolve(cache.j):areaCidade().catch(function(){throw{cidade:true}}).then(function(area){return buscarEm(0,consulta(area.bb)).then(function(j){var dentro=[],fora=[];j.elements.forEach(function(el){(naCidade(el,area,cid)?dentro:fora).push(el)});return{elements:dentro,fora:fora.length,foraEls:fora.slice(0,400),nome:area.nome}})}).then(function(j){try{localStorage.setItem(chaveRes,JSON.stringify({t:Date.now(),j:j}))}catch(e){}return j}))
     .then(function(j){if(!vivo())return;S.j=j;S.osmOk=true;j.elements.forEach(function(el){poe(leadOsm(el,j.nome||cid,ddd),'osm')});if(S.ach)aplica();mostra()},function(err){S.osmOk=false;S.cidErro=!!(err&&err.cidade);if(vivo()&&S.mostrou)mostra()});
@@ -893,13 +894,13 @@ $('formBusca').addEventListener('submit',function(ev){
 
 /* ---------- Tabela ---------- */
 function filtrados(){
-  var tx=semAc($('fTexto').value.trim()),fs=$('fSite').value,ft=$('fTel').value,ord=$('fOrdem').value,fc=$('fCidade').value;
+  var fn=$('fNivel').value,tx=semAc($('fTexto').value.trim()),fs=$('fSite').value,ft=$('fTel').value,ord=$('fOrdem').value,fc=$('fCidade').value;
   return Array.from(leads.values()).filter(function(l){
     if(!verTodas&&filtroSt!=='__c'&&cfg.ultima&&cfg.ultima.ids&&cfg.ultima.ids.indexOf(l.id)<0)return false;
     if(filtroSt==='__c'){if(!jaCont(l))return false}else if(filtroSt){if(l.status!==filtroSt)return false}else if(jaCont(l)||l.descartado)return false;
     if(fs==='semsite'&&l.siteStatus==='tem')return false;
     if(['sem','social','tem','fora'].indexOf(fs)>=0&&l.siteStatus!==fs)return false;if(fs==='naoconf'&&(l.siteChk||l.siteManual||l.siteStatus==='tem'))return false;
-    if(fc&&semAc(l.cidade)!==fc)return false;if(ft==='valido'&&!waOk(l))return false;if(ft==='tel'&&(!telOk(l)||l.semWa))return false;if(ft==='wa'&&(!l.waStatus||l.semWa))return false;if(ft==='sem'&&telOk(l)&&!l.semWa)return false;if(ft==='email'&&!emailOk(l.email))return false;
+    if(filtroSt!=='__c'&&!filtroSt&&fn){var nv=nivel(l);if(fn==='alta'&&nv!=='alta')return false;if(fn==='media'&&nv==='baixa')return false}if(fc&&semAc(l.cidade)!==fc)return false;if(ft==='valido'&&!waOk(l))return false;if(ft==='tel'&&(!telOk(l)||l.semWa))return false;if(ft==='wa'&&(!l.waStatus||l.semWa))return false;if(ft==='sem'&&telOk(l)&&!l.semWa)return false;if(ft==='email'&&!emailOk(l.email))return false;
     if(tx&&semAc([l.nome,l.categoria,l.cidade,l.endereco,l.telEx,l.email,l.instagram,l.obs].join(' ')).indexOf(tx)<0)return false;
     return true;
   }).sort(function(a,b){
@@ -986,7 +987,7 @@ $('corpo').addEventListener('click',function(ev){
 });
 $('corpo').addEventListener('change',function(ev){var s=ev.target.closest('select[data-ato=status]');if(!s)return;var l=leads.get(s.dataset.id);gravar(Object.assign({},l,{status:s.value}));desenhar()});
 $('funil').addEventListener('click',function(ev){var v=ev.target.closest('button[data-vt]');if(v){verTodas=v.dataset.vt==='1';limite=LOTE;desenhar();return}var b=ev.target.closest('button[data-st]');if(!b)return;filtroSt=b.dataset.st;limite=LOTE;desenhar()});
-var td=0;['fSite','fTel','fOrdem','fCidade'].forEach(function(i){$(i).addEventListener('input',function(){limite=LOTE;desenhar()})});
+var td=0;['fSite','fTel','fOrdem','fCidade','fNivel'].forEach(function(i){$(i).addEventListener('input',function(){limite=LOTE;desenhar()})});
 $('fTexto').addEventListener('input',function(){clearTimeout(td);td=setTimeout(function(){limite=LOTE;desenhar()},200)});
 
 var ed=null,conf=false;
